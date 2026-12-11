@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: OutOfRangeColor
+## Notes: Bars 1-8: red icon out of range, purple when also out of mana.
+## Author: EinBaum
+## Version: 1.0.0
+## Category: Action Bars
+## IconTexture: Interface\Icons\Ability_Marksmanship
+
+OutOfRangeColor.lua

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Syntax-check Lua files
+        run: find . -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+
+  package:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: OutOfRangeColor
+      - name: Package addon
+        run: zip -r OutOfRangeColor.zip OutOfRangeColor -x 'OutOfRangeColor/.git/*' 'OutOfRangeColor/.github/*' 'OutOfRangeColor/.pkgmeta' 'OutOfRangeColor/README.md' 'OutOfRangeColor/screenshot.png' 'OutOfRangeColor/screenshot2.png'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OutOfRangeColor
+          path: OutOfRangeColor.zip

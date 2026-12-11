@@ -1,0 +1,6 @@
+package-as: OutOfRangeColor
+
+ignore:
+  - README.md
+  - screenshot.png
+  - screenshot2.png
